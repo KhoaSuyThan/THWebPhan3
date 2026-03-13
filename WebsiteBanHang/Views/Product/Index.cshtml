@@ -1,0 +1,68 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Cửa hàng sản phẩm";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">Sản phẩm nổi bật</h2>
+        <a asp-action="Add" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var product in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 product-card">
+                    <div class="position-relative">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" class="card-img-top p-2" alt="@product.Name"
+                                 style="height: 200px; object-fit: contain;">
+                        }
+                        else
+                        {
+                            <img src="/images/no-image.png" class="card-img-top p-2" alt="No Image"
+                                 style="height: 200px; object-fit: contain;">
+                        }
+                        <span class="position-absolute top-0 start-0 badge bg-info m-2">
+                            @(product.Category?.Name ?? "General")
+                        </span>
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark">@product.Name</h5>
+                        <p class="card-text text-muted small flex-grow-1">
+                            @(product.Description?.Length > 60 ? product.Description.Substring(0, 60) + "..." : product.Description)
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="text-danger fw-bold fs-5">@product.Price.ToString("#,##0") đ</span>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-top-0 pb-3">
+                        <div class="d-flex gap-1">
+                            <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-sm btn-outline-info flex-fill">Xem</a>
+                            <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning flex-fill">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger flex-fill">Xóa</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card {
+        transition: transform 0.2s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+</style>

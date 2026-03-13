@@ -1,0 +1,61 @@
+﻿@model WebsiteBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
+}
+
+<div class="container mt-4">
+    <h1 class="display-5 fw-normal">Chi Tiết Sản Phẩm</h1>
+    <h2 class="mb-4">@Model.Name</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;" />
+            }
+            else
+            {
+                <div class="p-5 bg-light text-center border rounded">
+                    <i class="bi bi-book" style="font-size: 4rem; color: #ccc;"></i>
+                    <p class="text-muted">Không có ảnh</p>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-8">
+            <dl class="row fs-5">
+                <dt class="col-sm-3 fw-bold">Giá:</dt>
+                <dd class="col-sm-9">@Model.Price.ToString("#,##0.00")đ</dd>
+
+                <dt class="col-sm-3 fw-bold">Mô tả:</dt>
+                <dd class="col-sm-9 text-muted">@Model.Description</dd>
+
+                <dt class="col-sm-3 fw-bold">Loại:</dt>
+                <dd class="col-sm-9">@(Model.Category?.Name ?? "Chưa phân loại")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-5 d-flex gap-2">
+        <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4 py-2">Chỉnh Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary px-4 py-2">Quay lại Danh sách</a>
+    </div>
+</div>
+
+<style>
+    /* CSS để làm cho tiêu đề giống trong ảnh của bạn hơn */
+    h1 {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+    dt {
+        color: #333;
+    }
+
+    dd {
+        color: #555;
+    }
+</style>
