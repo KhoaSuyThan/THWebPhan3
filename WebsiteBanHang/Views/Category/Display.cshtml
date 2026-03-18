@@ -1,0 +1,13 @@
+﻿@model WebsiteBanHang.Models.Category
+<div class="container mt-5">
+    <div class="card shadow col-md-6 mx-auto">
+        <div class="card-header bg-info text-white"><h4>Chi tiết danh mục</h4></div>
+        <div class="card-body fs-5">
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Tên:</strong> @Model.Name</p>
+            <hr>
+            <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+</div>

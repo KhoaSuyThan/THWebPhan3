@@ -1,0 +1,17 @@
+@model WebsiteBanHang.Models.Category
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-danger shadow col-md-6 mx-auto">
+        <h4>Xác nhận xóa danh mục?</h4>
+        <p>Bạn có chắc muốn xóa: <strong>@Model.Name</strong>?</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Đồng ý xóa</button>
+            <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+        </form>
+    </div>
+</div>
