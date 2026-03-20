@@ -1,0 +1,111 @@
+﻿@model WebsiteBanHang.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Cập nhật sản phẩm";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-lg border-0">
+                @* Header màu vàng đặc trưng cho tác vụ chỉnh sửa *@
+                <div class="card-header bg-warning text-dark text-center py-3">
+                    <h4 class="mb-0 text-uppercase fw-bold"><i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Sản Phẩm</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    @* QUAN TRỌNG: Action là Edit, và phải có enctype để upload ảnh mới *@
+                    <form asp-area="Admin" asp-controller="Product" asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        @* Input ẩn để giữ ID sản phẩm *@
+                        <input type="hidden" asp-for="Id" />
+
+                        @* Tên sản phẩm *@
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Tên sản phẩm</label>
+                            <input asp-for="Name" class="form-control form-control-lg" placeholder="Nhập tên sản phẩm..." />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            @* Giá bán *@
+                            <div class="col-md-6">
+                                <label asp-for="Price" class="form-label fw-bold">Giá bán (VNĐ)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₫</span>
+                                    <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                                </div>
+                                <span asp-validation-for="Price" class="text-danger"></span>
+                            </div>
+
+                            @* Danh mục *@
+                            <div class="col-md-6">
+                                <label asp-for="CategoryId" class="form-label fw-bold">Danh mục</label>
+                                <select asp-for="CategoryId" asp-items="@ViewBag.Categories" class="form-select"></select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        @* Mô tả *@
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">Mô tả sản phẩm</label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        @* Xử lý hình ảnh *@
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Hình ảnh sản phẩm</label>
+                            <div class="row align-items-center">
+                                <div class="col-sm-4 text-center mb-3 mb-sm-0">
+                                    <p class="small text-muted mb-2">Ảnh hiện tại:</p>
+                                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                    {
+                                        <img id="imagePreview" src="@Model.ImageUrl" alt="Product Image" class="img-thumbnail shadow-sm" style="max-height: 150px;" />
+                                    }
+                                    else
+                                    {
+                                        <img id="imagePreview" src="/images/no-image.png" alt="No image" class="img-thumbnail shadow-sm" style="max-height: 150px;" />
+                                    }
+                                </div>
+                                <div class="col-sm-8">
+                                    <label for="imageInput" class="form-label small text-muted">Thay đổi hình ảnh mới (tùy chọn):</label>
+                                    <input type="file" name="imageUrl" id="imageInput" class="form-control" accept="image/*" />
+                                    <div class="form-text">Để trống nếu bạn muốn giữ nguyên ảnh cũ.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        @* Nút thao tác *@
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-warning btn-lg flex-grow-1 fw-bold shadow-sm">
+                                <i class="bi bi-save me-2"></i>Lưu thay đổi
+                            </button>
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary btn-lg flex-grow-1 shadow-sm">
+                                <i class="bi bi-x-circle me-2"></i>Hủy bỏ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Script hỗ trợ xem trước ảnh mới ngay lập tức khi Admin chọn file
+        document.getElementById('imageInput').onchange = evt => {
+            const [file] = document.getElementById('imageInput').files;
+            if (file) {
+                const preview = document.getElementById('imagePreview');
+                preview.src = URL.createObjectURL(file);
+            }
+        }
+    </script>
+}

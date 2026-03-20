@@ -1,0 +1,39 @@
+@model WebsiteBanHang.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+
+<div class="container mt-5">
+    <div class="card shadow col-md-6 mx-auto border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h4 class="mb-0"><i class="bi bi-plus-square me-2"></i>Thêm danh mục mới</h4>
+        </div>
+        <div class="card-body p-4">
+            @* Thêm asp-area và asp-controller để chắc chắn không đi nhầm đường *@
+            <form asp-area="Admin" asp-controller="Category" asp-action="Add" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Tên danh mục</label>
+                    <input asp-for="Name" class="form-control form-control-lg" placeholder="Ví dụ: Laptop, Điện thoại..." />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                        <i class="bi bi-save me-1"></i> Lưu lại
+                    </button>
+                    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-light border">
+                        Quay lại danh sách
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* THÊM PHẦN NÀY: Để bật tính năng kiểm tra lỗi (ví dụ: không được để trống tên) *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

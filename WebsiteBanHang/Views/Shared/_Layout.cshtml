@@ -23,18 +23,29 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        @* 1. Link trang chủ (dẫn về danh sách sản phẩm) *@
                         <li class="nav-item">
-                            @* Sửa Home thành Product *@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a>
                         </li>
+
+                        @* 2. Link liên hệ *@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Liên hệ</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Category" asp-action="Index">
-                                <i class="bi bi-tags"></i> Quản lý Danh mục
-                            </a>
-                        </li>
+
+                        @* 3. CHỈ ADMIN MỚI THẤY QUẢN LÝ DANH MỤC *@
+                        @if (User.IsInRole(SD.Role_Admin))
+                        {
+                            <li class="nav-item">
+                                @* QUAN TRỌNG: asp-area="Admin" sẽ tạo ra đường dẫn /Admin/Category *@
+                                <a class="nav-link text-dark fw-bold" asp-area="Admin" asp-controller="Category" asp-action="Index">
+                                    <i class="bi bi-tags"></i> Quản lý danh mục
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        <partial name="_LoginPartial" />
                     </ul>
 
                 </div>
