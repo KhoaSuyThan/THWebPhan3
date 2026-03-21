@@ -1,0 +1,18 @@
+﻿@model int
+
+<div class="container mt-5">
+    @* Hộp thông báo xanh của Bootstrap *@
+    <div class="alert alert-success border-0 shadow-sm" role="alert">
+        <h4 class="alert-heading">
+            <i class="bi bi-check-circle-fill me-2"></i> Đặt hàng thành công!
+        </h4>
+        <p>Cảm ơn bạn. Đơn hàng mã số <strong>#@Model</strong> đã được hệ thống ghi nhận.</p>
+        <hr>
+        <p class="mb-0">
+            Chúng tôi sẽ liên hệ với bạn sớm nhất.
+            <a asp-controller="Product" asp-action="Index" class="fw-bold text-success text-decoration-none">
+                Tiếp tục mua sắm &raquo;
+            </a>
+        </p>
+    </div>
+</div>

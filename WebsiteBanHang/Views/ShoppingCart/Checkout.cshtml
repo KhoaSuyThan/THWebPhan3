@@ -1,0 +1,67 @@
+﻿@model WebsiteBanHang.Models.Order
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        @* Cột trái: Thông tin giao hàng *@
+        <div class="col-md-7">
+            <h4 class="mb-4">Thông tin giao hàng</h4>
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form asp-action="Checkout" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ShippingAddress" class="form-label fw-bold">Địa chỉ nhận hàng</label>
+                            <input asp-for="ShippingAddress" class="form-control" placeholder="Số nhà, tên đường, quận/huyện..." required />
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label fw-bold">Ghi chú cho đơn hàng</label>
+                            <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến..."></textarea>
+                        </div>
+
+                        <div class="alert alert-info small border-0 shadow-sm">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Phương thức thanh toán mặc định: **Thanh toán khi nhận hàng (COD)**.
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-3 shadow">
+                            XÁC NHẬN ĐẶT HÀNG <i class="bi bi-check2-circle"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        @* Cột phải: Xem lại giỏ hàng *@
+        <div class="col-md-5 mt-4 mt-md-0">
+            <h4 class="mb-4 text-muted">Đơn hàng của bạn</h4>
+            <div class="card shadow-sm border-0">
+                <ul class="list-group list-group-flush">
+                    @* Đoạn này bạn cần lấy dữ liệu Cart từ Session để hiển thị tóm tắt *@
+                    <li class="list-group-item d-flex justify-content-between lh-sm py-3">
+                        <div>
+                            <h6 class="my-0">Bạn đang mua sản phẩm trong giỏ</h6>
+                            <small class="text-muted">Kiểm tra kỹ thông tin trước khi đặt</small>
+                        </div>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between bg-light py-3">
+                        <span class="fw-bold">Tổng số tiền cần trả:</span>
+                        @* Bạn có thể truyền ViewBag.Total từ Controller sang đây *@
+                        <strong class="text-danger fs-5">@ViewBag.TotalAmount</strong>
+                    </li>
+                </ul>
+                <div class="card-body">
+                    <a asp-action="Index" class="btn btn-link text-decoration-none w-100 text-muted">
+                        <i class="bi bi-arrow-left"></i> Sửa lại giỏ hàng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

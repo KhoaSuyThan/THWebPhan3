@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Cửa hàng sản phẩm";
+    int numOfQuantity = 1; // Mặc định số lượng là 1 khi thêm vào giỏ hàng  
 }
 
 <div class="container mt-4">
@@ -53,6 +54,11 @@
                         <div class="d-flex justify-content-between align-items-center mt-2">
                             <span class="text-danger fw-bold fs-5">@product.Price.ToString("#,##0") đ</span>
                         </div>
+                        <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@product.Id" asp-route-quantity="@numOfQuantity">
+                            <button class="btn btn-outline-dark">
+                                <i class="bi-cart-fill me-1"></i> Add to Cart
+                            </button>
+                        </a>
                     </div>
 
                     <div class="card-footer bg-transparent border-top-0 pb-3">
