@@ -28,11 +28,6 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a>
                         </li>
 
-                        @* 2. Link liên hệ *@
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Liên hệ</a>
-                        </li>
-
                         @* 3. CHỈ ADMIN MỚI THẤY QUẢN LÝ DANH MỤC *@
                         @if (User.IsInRole(SD.Role_Admin))
                         {
